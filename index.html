@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can numbers control music?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--ink:#14213d;--muted:#5b6578;--panel:#fff;--minor:#2b3a67;--major:#f2a541;--line:#d4dae4}
+@media (prefers-color-scheme:dark){:root{--bg:#10141f;--ink:#e8ecf4;--muted:#9aa5ba;--panel:#181e2e;--line:#2b3347;--minor:#7f93d6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:660px;margin:0 auto;padding:40px 20px 64px}
+h1{font:700 clamp(2rem,6vw,3rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+h2{font:700 1.25rem "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 12px}
+.lede{color:var(--muted);margin:0 0 24px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
+label{display:flex;justify-content:space-between;font-weight:500;margin:0 0 8px}
+output{color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0 0 6px;accent-color:var(--ink)}
+#val{background:linear-gradient(90deg,var(--minor),var(--major));height:8px;border-radius:4px;appearance:none;-webkit-appearance:none}
+#val::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
+#val::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:20px}
+audio{width:100%;margin-top:8px}
+.note{margin-top:12px;padding:10px 12px;border-left:3px solid var(--major);color:var(--muted);font-size:.9rem}
+button,select{font:inherit}
+button.go{width:100%;padding:13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer;margin-top:8px}
+select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:12px}
+.ab{display:grid;gap:12px;margin:16px 0}.ab div{border:1px solid var(--line);border-radius:8px;padding:12px}
+.choices{display:flex;gap:8px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--major);outline-offset:2px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Can numbers control music?</h1>
+  <p class="lede">Two Spotify-style audio features, <b>tempo</b> and <b>valence</b> (musical positivity), are turned into text prompts for Meta's MusicGen model. Explore what the sliders change, then test your own ears.</p>
+
+  <section>
+    <h2>1. Explore the controls</h2>
+    <label for="tempo">Tempo <output id="tout"></output></label>
+    <input type="range" id="tempo" min="90" max="130" step="10" value="110">
+    <label for="val">Valence <output id="vout"></output></label>
+    <input type="range" id="val" min="0.1" max="0.9" step="0.2" value="0.5">
+    <div class="ends"><span>low valence (sad, dark)</span><span>high valence (happy, bright)</span></div>
+    <audio id="player" controls></audio>
+    <div class="note" id="info"></div>
+  </section>
+
+  <section>
+    <h2>2. Test your ears</h2>
+    <p style="margin-top:0">Two clips, same tempo and instruments, different valence prompts. Which sounds happier? The prompts are revealed after you answer.</p>
+    <p style="margin-top:0">Pairs are drawn from the 25 saved clips, so there are 5 Easy, 15 Medium and 20 Hard pairs.</p>
+    <label for="gap">Difficulty</label>
+    <select id="gap"><option value="0.8">Easy: very different valence</option><option value="0.4">Medium</option><option value="0.2">Hard: neighboring valence levels</option></select>
+    <button class="go" id="newpair">Next pair</button>
+    <div class="ab" id="ab" hidden>
+      <div><strong>Clip A</strong><audio id="a" controls></audio></div>
+      <div><strong>Clip B</strong><audio id="b" controls></audio></div>
+      <div class="choices"><button class="go" data-pick="0">A is happier</button><button class="go" data-pick="1">B is happier</button></div>
+    </div>
+    <div class="note" id="reveal" hidden></div>
+    <p><small id="score"></small></p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p style="margin-top:0">Each slider position maps to descriptive words. For example, valence 0.1 becomes "minor key, dark and somber" and valence 0.9 becomes "major key, bright and joyful." The model, MusicGen, was never given the numbers. It only sees the words, so this page shows how much information survives when a feature like valence is turned into a prompt. After each clip was generated, its tempo and major/minor key were measured automatically so you can compare what was requested with what came back.</p>
+    <p><small>All 25 clips were pre-generated with MusicGen (small) using one fixed random seed and the same genre, instruments and production style, so only tempo and valence change. This site plays saved clips and does not generate music live.</small></p>
+    <h2>Credits</h2>
+    <p style="margin-bottom:0"><small>Music model: MusicGen by Meta (AudioCraft; Copet et al., "Simple and Controllable Music Generation," 2023), run through Hugging Face Transformers. Tempo and key measurement: librosa, with Krumhansl-Schmuckler key profiles. Audio feature definitions: Spotify's published descriptions. Code written with help from Claude (Anthropic).</small></p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let M=[];const get=(t,v)=>M.find(c=>c.t==t&&Math.abs(c.v-v)<.01);
+const tx=c=>{const r=c.bpm/c.t,note=Math.abs(r-2)<.1?" (about double the request, probably the beat tracker counting half-beats)":Math.abs(r-.5)<.1?" (about half the request, probably the beat tracker missing beats)":"";
+  return `Requested ${c.t} BPM, measured ${c.bpm} BPM${note}, estimated key: ${c.mode}.`};
+function explore(play){
+  const t=+$("tempo").value,v=+$("val").value;$("tout").textContent=t+" BPM";$("vout").textContent=v.toFixed(1);
+  const c=get(t,v);if(!c){$("info").textContent="Clip not found.";return}
+  $("player").src=c.file;if(play)$("player").play();
+  $("info").innerHTML=`<b>Prompt:</b> ${c.prompt}<br>${tx(c)}`;
+}
+$("tempo").oninput=()=>explore(true);$("val").oninput=()=>explore(true);
+fetch("manifest.json").then(r=>r.json()).then(d=>{M=d.clips;explore(false)}).catch(()=>$("info").textContent="Could not load manifest.json.");
+
+const V=[.1,.3,.5,.7,.9],T=[90,100,110,120,130];let cur=null,right=0,total=0; const SEEN={};
+$("newpair").onclick=()=>{
+  const g=+$("gap").value;SEEN[g]=SEEN[g]||[];
+  const all=[];T.forEach(t=>V.forEach(lo=>{const hi=Math.round((lo+g)*10)/10;if(get(t,lo)&&get(t,hi))all.push([t,lo,hi])}));
+  let left=all.filter(p=>!SEEN[g].includes(p.join()));
+  if(!left.length){SEEN[g]=[];left=all}
+  const p=left[Math.floor(Math.random()*left.length)];SEEN[g].push(p.join());
+  const pair=[get(p[0],p[1]),get(p[0],p[2])];
+  const flip=Math.random()<.5;cur={clips:flip?[pair[1],pair[0]]:pair,answered:false};
+  $("a").src=cur.clips[0].file;$("b").src=cur.clips[1].file;$("ab").hidden=false;$("reveal").hidden=true};
+document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
+  if(!cur||cur.answered)return;cur.answered=true;const i=+b.dataset.pick,ok=cur.clips[i].v>cur.clips[1-i].v;
+  total++;if(ok)right++;
+  $("reveal").hidden=false;$("reveal").innerHTML=`${ok?"You picked the clip prompted as happier.":"You picked the clip prompted as less happy, which is a fair result and worth thinking about."}<br><b>A</b> (valence ${cur.clips[0].v}): ${cur.clips[0].prompt}<br><b>B</b> (valence ${cur.clips[1].v}): ${cur.clips[1].prompt}<br>${tx(cur.clips[0])} (A) | ${tx(cur.clips[1])} (B)`;
+  $("score").textContent=`You agreed with the prompt's intended valence in ${right} of ${total} pairs.`});
+</script>
+</body>
+</html>

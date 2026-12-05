@@ -1,0 +1,204 @@
+{
+ "clips": [
+  {
+   "t": 90,
+   "v": 0.1,
+   "file": "clips/t90_v10.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 90 BPM, mid-tempo steady groove, minor key, dark and somber, slow-moving melancholic melody, sparse low harmony",
+   "bpm": 89,
+   "mode": "minor"
+  },
+  {
+   "t": 90,
+   "v": 0.3,
+   "file": "clips/t90_v30.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 90 BPM, mid-tempo steady groove, minor key, wistful and subdued, gentle falling melodic lines",
+   "bpm": 179,
+   "mode": "minor"
+  },
+  {
+   "t": 90,
+   "v": 0.5,
+   "file": "clips/t90_v50.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 90 BPM, mid-tempo steady groove, emotionally neutral, ambiguous harmony, restrained melody",
+   "bpm": 89,
+   "mode": "minor"
+  },
+  {
+   "t": 90,
+   "v": 0.7,
+   "file": "clips/t90_v70.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 90 BPM, mid-tempo steady groove, major key, warm and pleasant, flowing melody, open chords",
+   "bpm": 179,
+   "mode": "major"
+  },
+  {
+   "t": 90,
+   "v": 0.9,
+   "file": "clips/t90_v90.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 90 BPM, mid-tempo steady groove, major key, bright and joyful, rising uplifting melody, lively harmony",
+   "bpm": 89,
+   "mode": "major"
+  },
+  {
+   "t": 100,
+   "v": 0.1,
+   "file": "clips/t100_v10.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 100 BPM, mid-tempo steady groove, minor key, dark and somber, slow-moving melancholic melody, sparse low harmony",
+   "bpm": 197,
+   "mode": "major"
+  },
+  {
+   "t": 100,
+   "v": 0.3,
+   "file": "clips/t100_v30.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 100 BPM, mid-tempo steady groove, minor key, wistful and subdued, gentle falling melodic lines",
+   "bpm": 99,
+   "mode": "minor"
+  },
+  {
+   "t": 100,
+   "v": 0.5,
+   "file": "clips/t100_v50.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 100 BPM, mid-tempo steady groove, emotionally neutral, ambiguous harmony, restrained melody",
+   "bpm": 101,
+   "mode": "major"
+  },
+  {
+   "t": 100,
+   "v": 0.7,
+   "file": "clips/t100_v70.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 100 BPM, mid-tempo steady groove, major key, warm and pleasant, flowing melody, open chords",
+   "bpm": 99,
+   "mode": "minor"
+  },
+  {
+   "t": 100,
+   "v": 0.9,
+   "file": "clips/t100_v90.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 100 BPM, mid-tempo steady groove, major key, bright and joyful, rising uplifting melody, lively harmony",
+   "bpm": 101,
+   "mode": "major"
+  },
+  {
+   "t": 110,
+   "v": 0.1,
+   "file": "clips/t110_v10.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 110 BPM, upbeat, driving groove, minor key, dark and somber, slow-moving melancholic melody, sparse low harmony",
+   "bpm": 110,
+   "mode": "major"
+  },
+  {
+   "t": 110,
+   "v": 0.3,
+   "file": "clips/t110_v30.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 110 BPM, upbeat, driving groove, minor key, wistful and subdued, gentle falling melodic lines",
+   "bpm": 110,
+   "mode": "major"
+  },
+  {
+   "t": 110,
+   "v": 0.5,
+   "file": "clips/t110_v50.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 110 BPM, upbeat, driving groove, emotionally neutral, ambiguous harmony, restrained melody",
+   "bpm": 110,
+   "mode": "minor"
+  },
+  {
+   "t": 110,
+   "v": 0.7,
+   "file": "clips/t110_v70.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 110 BPM, upbeat, driving groove, major key, warm and pleasant, flowing melody, open chords",
+   "bpm": 110,
+   "mode": "major"
+  },
+  {
+   "t": 110,
+   "v": 0.9,
+   "file": "clips/t110_v90.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 110 BPM, upbeat, driving groove, major key, bright and joyful, rising uplifting melody, lively harmony",
+   "bpm": 110,
+   "mode": "minor"
+  },
+  {
+   "t": 120,
+   "v": 0.1,
+   "file": "clips/t120_v10.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 120 BPM, upbeat, driving groove, minor key, dark and somber, slow-moving melancholic melody, sparse low harmony",
+   "bpm": 121,
+   "mode": "minor"
+  },
+  {
+   "t": 120,
+   "v": 0.3,
+   "file": "clips/t120_v30.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 120 BPM, upbeat, driving groove, minor key, wistful and subdued, gentle falling melodic lines",
+   "bpm": 121,
+   "mode": "major"
+  },
+  {
+   "t": 120,
+   "v": 0.5,
+   "file": "clips/t120_v50.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 120 BPM, upbeat, driving groove, emotionally neutral, ambiguous harmony, restrained melody",
+   "bpm": 121,
+   "mode": "major"
+  },
+  {
+   "t": 120,
+   "v": 0.7,
+   "file": "clips/t120_v70.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 120 BPM, upbeat, driving groove, major key, warm and pleasant, flowing melody, open chords",
+   "bpm": 121,
+   "mode": "major"
+  },
+  {
+   "t": 120,
+   "v": 0.9,
+   "file": "clips/t120_v90.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 120 BPM, upbeat, driving groove, major key, bright and joyful, rising uplifting melody, lively harmony",
+   "bpm": 121,
+   "mode": "minor"
+  },
+  {
+   "t": 130,
+   "v": 0.1,
+   "file": "clips/t130_v10.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 130 BPM, upbeat, driving groove, minor key, dark and somber, slow-moving melancholic melody, sparse low harmony",
+   "bpm": 107,
+   "mode": "minor"
+  },
+  {
+   "t": 130,
+   "v": 0.3,
+   "file": "clips/t130_v30.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 130 BPM, upbeat, driving groove, minor key, wistful and subdued, gentle falling melodic lines",
+   "bpm": 129,
+   "mode": "major"
+  },
+  {
+   "t": 130,
+   "v": 0.5,
+   "file": "clips/t130_v50.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 130 BPM, upbeat, driving groove, emotionally neutral, ambiguous harmony, restrained melody",
+   "bpm": 65,
+   "mode": "minor"
+  },
+  {
+   "t": 130,
+   "v": 0.7,
+   "file": "clips/t130_v70.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 130 BPM, upbeat, driving groove, major key, warm and pleasant, flowing melody, open chords",
+   "bpm": 129,
+   "mode": "major"
+  },
+  {
+   "t": 130,
+   "v": 0.9,
+   "file": "clips/t130_v90.wav",
+   "prompt": "indie folk instrumental, piano and strings, warm analog production, 130 BPM, upbeat, driving groove, major key, bright and joyful, rising uplifting melody, lively harmony",
+   "bpm": 129,
+   "mode": "minor"
+  }
+ ]
+}
