@@ -4,32 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can numbers control music?</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f5;--ink:#14213d;--muted:#5b6578;--panel:#fff;--minor:#2b3a67;--major:#f2a541;--line:#d4dae4}
-@media (prefers-color-scheme:dark){:root{--bg:#10141f;--ink:#e8ecf4;--muted:#9aa5ba;--panel:#181e2e;--line:#2b3347;--minor:#7f93d6}}
+:root{color-scheme:dark;--bg:#121212;--ink:#fff;--muted:#b3b3b3;--panel:#181818;--raise:#282828;--minor:#509bf5;--major:#1ed760}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
-main{max-width:660px;margin:0 auto;padding:40px 20px 64px}
-h1{font:700 clamp(2rem,6vw,3rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
-h2{font:700 1.25rem "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 12px}
-.lede{color:var(--muted);margin:0 0 24px}
-section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
-label{display:flex;justify-content:space-between;font-weight:500;margin:0 0 8px}
-output{color:var(--muted);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;margin:0 0 6px;accent-color:var(--ink)}
-#val{background:linear-gradient(90deg,var(--minor),var(--major));height:8px;border-radius:4px;appearance:none;-webkit-appearance:none}
-#val::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
-#val::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--panel);border:3px solid var(--ink)}
+body{margin:0;color:var(--ink);font:16px/1.5 "Figtree",system-ui,sans-serif;background:linear-gradient(#1e3a2a,#121212 380px) no-repeat #121212}
+main{max-width:660px;margin:0 auto;padding:48px 20px 64px}
+h1{font:800 clamp(2.2rem,7vw,3.4rem)/1.05 "Figtree",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+h2{font:700 1.4rem "Figtree",system-ui,sans-serif;margin:0 0 14px}
+.lede{color:var(--muted);margin:0 0 28px}
+section{background:var(--panel);border-radius:8px;padding:24px;margin-bottom:20px}
+label{display:flex;justify-content:space-between;font-weight:700;margin:0 0 8px}
+output{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0 0 6px;accent-color:var(--major)}
+#val{background:linear-gradient(90deg,#3d5a9e,#f2a541);height:6px;border-radius:3px;appearance:none;-webkit-appearance:none}#val::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff}
+#val::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:0}
 .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:20px}
 audio{width:100%;margin-top:8px}
-.note{margin-top:12px;padding:10px 12px;border-left:3px solid var(--major);color:var(--muted);font-size:.9rem}
+.note{margin-top:14px;padding:12px 14px;background:var(--raise);border-radius:6px;color:var(--muted);font-size:.9rem}
+.note b{color:var(--ink)}
 button,select{font:inherit}
-button.go{width:100%;padding:13px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:500;cursor:pointer;margin-top:8px}
-select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:12px}
-.ab{display:grid;gap:12px;margin:16px 0}.ab div{border:1px solid var(--line);border-radius:8px;padding:12px}
+button.go{width:100%;padding:14px;border:0;border-radius:500px;background:var(--major);color:#000;font-weight:700;cursor:pointer;margin-top:8px;transition:transform .1s,background .1s}
+button.go:hover{transform:scale(1.02);background:#3be477}
+select{width:100%;padding:12px;border-radius:4px;border:0;background:var(--raise);color:var(--ink);margin-bottom:14px}
+.ab{display:grid;gap:12px;margin:16px 0}.ab div{background:var(--raise);border-radius:8px;padding:14px}
 .choices{display:flex;gap:8px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--major);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
 small{color:var(--muted)}
 </style>
 </head>
